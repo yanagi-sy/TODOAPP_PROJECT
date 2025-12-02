@@ -1,38 +1,109 @@
-.App {
-  text-align: center;
+/* ▼ アプリ全体を中央寄せにし、箱に見せる */
+.app-container {
+  max-width: 450px;              /* アプリの横幅 */
+  margin: 40px auto;              /* 上下40px、左右は中央寄せ */
+  padding: 20px;                  /* 内側の余白 */
+  background-color: #ffffff;      /* 背景色（白） */
+  border-radius: 8px;             /* 角丸 */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* ふんわり影 */
+  font-family: sans-serif;        /* 全体のフォント */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ▼ タイトルデザイン */
+.app-title {
+  text-align: center;             /* 中央寄せ */
+  font-size: 28px;                /* 大きめ文字 */
+  color: #333;                    /* 文字色 */
+  margin-bottom: 20px;            /* タイトル下の余白 */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* ▼ タスクリスト（ul）のリセットと調整 */
+.task-list {
+  list-style: none;               /* 点のリストマークを消す */
+  padding: 0;                     /* 左の余白をゼロ */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* ▼ 1つのタスク行 */
+.task-item {
+  display: flex;                  /* 横並びにする */
+  justify-content: space-between; /* 左: タスク名 / 右: 削除ボタン */
+  align-items: center;            /* 縦方向中央揃え */
+  padding: 10px;
+  margin-bottom: 8px;
+  background-color: #f7f7f7;
+  border-radius: 6px;
+}
+
+/* ▼ 削除ボタンのデザイン */
+.delete-button {
+  padding: 6px 10px;
+  border: none;
+  background-color: #e74c3c;      /* 赤色 */
   color: white;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.delete-button:hover {
+  background-color: #c0392b;      /* 濃い赤 */
+}
+/* ▼ 入力フォーム全体（input + button）を横並びにする */
+.input-area {
+  display: flex;
+  gap: 10px;              /* 要素間の余白 */
+  margin-bottom: 20px;    /* 下のタスクリストとの間隔 */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ▼ 入力欄 */
+.input-text {
+  flex: 1;                     /* 横幅いっぱいに広げる */
+  padding: 10px;               /* 文字の内側余白 */
+  border: 1px solid #ccc;      /* 薄いグレー枠 */
+  border-radius: 4px;          /* 角丸 */
+  font-size: 14px;             /* 文字サイズ */
+  background-color: #f9f9f9;   /* 少し淡い背景 */
+}
+
+/* ▼ 入力欄がフォーカスされた時のスタイル */
+.input-text:focus {
+  outline: none;               /* 既存の青枠を消す */
+  border-color: #4caf50;       /* 緑の枠へ変更 */
+  background-color: #fff;      /* 背景を白に */
+  box-shadow: 0 0 3px rgba(76, 175, 80, 0.5); /* ふんわり光る */
+}
+
+/* ▼ 追加ボタン */
+.add-button {
+  padding: 10px 16px;
+  border: none;
+  background-color: #4caf50;   /* 緑色 */
+  color: white;                /* 文字を白 */
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ▼ 追加ボタンのホバー時 */
+.add-button:hover {
+  background-color: #43a047;   /* 濃い緑に */
+}
+/* ▼ タスク行にホバー（マウスを乗せた時のエフェクト） */
+.task-item:hover {
+  background-color: #ececec;    /* 少し濃いグレー */
+  transition: background-color 0.2s ease;  /* なめらかに変化 */
+}
+/* ▼ チェックボックスとテキストの間に少し余白をつける */
+.task-item input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+/* ▼ タスクの文字部分。完了スタイルを当てやすくするためのクラス */
+.task-text {
+  display: inline-block;
+}
+
+/* ▼ 完了したタスクの見た目（取り消し線＋グレー文字） */
+.task-completed .task-text {
+  text-decoration: line-through;  /* 取り消し線 */
+  color: #888;                    /* 少し薄いグレー */
 }
